@@ -104,7 +104,7 @@ input,select{display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;
 const $=i=>document.getElementById(i);
 // Apps without a known link open through an iPhone Shortcut of the same name
 const viaShortcut=n=>'shortcuts://run-shortcut?name='+encodeURIComponent(n);
-const APPS=[["Revolut","revolut://"],["PayPal","paypal://"],...["Swedbank","SEB","Luminor","Ignitis","Telia","Tele2","Bitė"].map(n=>[n,viaShortcut(n)])];
+const APPS=[["Revolut","revolut://"],["PayPal","paypal://"],["Swedbank","https://www.swedbank.lt/private/app-link"],...["SEB","Luminor","Ignitis","Telia","Tele2","Bitė"].map(n=>[n,viaShortcut(n)])];
 $('fapp').innerHTML='<option value="">Nothing, just tick it</option>'+APPS.map(([n,u])=>`<option value="${u}">${n}</option>`).join('')+'<option value="app">Another app</option><option value="other">Website or app link</option>';
 $('ideas').innerHTML=['Rent','Mortgage','Electricity','Heating','Water','Internet','Phone','Insurance'].map(n=>`<button class="soft" data-n="${n}">${n}</button>`).join('');
 const nowM=()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()};
