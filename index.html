@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Payments">
+<meta name="theme-color" content="#00a862">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAALUUlEQVR4Xu2dXYweVRnHn3Nm5p3Z7W63LV0oJrTVrNsWiBIiXwVJuRBJo4kXesWFiQY/SECvNAKXQkLviKKBxAvujJp4IQo2GpuqIB9CDNgvelEkFNpd0u7nO/POzDnmmVl3S922e95558x53/3/shfNts1ud379z/l4znME/fIbBMBqSPxYwKWAHAByAHOQHADJAcxBcgAkBzAHyQGQHMAcJAdAcgBzkBwAyQHMQXIAJAcwB8kBkBzAHCQHQHIAc5AcAMkBzEFyACQHMAfJAZAcwBwkB0ByAHOQHADJAcxBcgAkBzAHyQGQHMAcJAdAcgBzkBwAyQHMQXIAJAcwB8kBkBzAHCQHQHIAc5AcAMkBzEFyACQHMMc3/yugNrQmTfxRIoikqO2LXRnI4QZKswqhT75cEkITZYqSjH+rIUUgR9NwVGja0KJcyfdm5Ilp+dEiEenhIJ/cqnZuptGQFjqNKAI5GkVpjorA9948HfzumHd0SrRTdqVAh77aPpbeN5ndtZMij+LMcoQI3PHWGEpTIEWqWs+9ERw8SVLoyOfHXw4zykTp5KKT5TduSx68XV07Qm2rfmAq2xCayGczoh//JfjjCT3S0sMBfytKU158qGJw2vL1xiHv6FT06EH57nkaCvjztoAcDaE1tbzWc294R87osSF+5Ks+da0pV3qkJWeT8Ol/iIUOeWJlOlMzkKMJckVjoffP0/7Bk3o04lnJ5cnYD++d6eD3x3noais8IId1ck3DLXlkKnz6ZYr85eHnFciVHmr5fz4pzsxTS9oJD8hhF6Up8sR8Ej31kpxNeKqyxiGEJgqkPLvg/esDVspKeEAOixQTV7GQRo8fkh/O8QjU9BlL4R2ZYlGsLJxCDlvoYi089MOnXvKOTenhFr9fjGAnhPhokf8i5BgoiulJ+PNX/DdP640Rj0m7Q1jxogDJYYVc0+ah1m/eDl48pkd4pbzLr6qJhn32wzB0ugNy1E+uaLTlP38s+PXbenTI+G2yjCBSKt81Tj7kGAwyRZuG/L+/G/3sFWp5a524rkqu1Ugr/8w23qq1sk+L5KiTnLdb5ZGz4TOvLe2bdP068KRY6OR3bFef2kJJjgFpn8OLXb78cC564hAtprykYTpxXUYK6uRq81D6leupk1kbkyI56kFpCj0x3wmfeknOJbzh3rUZgrdnRZJ1HrhFbR+j2FJsYLZSD7pY7EpV9MQh7/g0L3aZLmlcOAjVRO0sfvC27K4dNFtsvNkCydFrylFF6Ld+8bp3dEpvDLs3g8tI+YWSfOfWbP8kzVs1A8lRA1rTSBg+82rwp5NsxhV3XC+DJ8RcO/3ajdmXdtP52M4M5UKQHD0l1zQWBX84HrxwXI9WywxPirlOet/uzldvpHNt8hp4Ug18yYGlXOx64UTr2df0hlalJQ1fitl2dteO5MHbqJNbm55cBOToEbmmjaH377Phs6/yCYOyCLQ7PMFLGruvTr51CxcVl6cWmgBy9AJe0gjksenwwGHO/yqVfJ4Qi5naNho/uo+nOZmyP9RYBnJU5sL6nbmifqfrJQ0pKMn1SCv+/l49EvKShpVl8ksBOapRvX5nGSE4JwLZfmSfmtzKi6oWlzRWBXJUoHr9zooZ/CuRZMk3P6euH6fZpHEzsM5RjV7V7xSLXWI+Sb59a/aFCZop3k0O4MQ30Zf0qn6HqFjsitP9u9L9uxzJjBLI0RW9qt9hM8rFrkmeuM53mlrScH7MUbam6Hp5wBo9rN/xhJhN8huuTh64lUt4yp4czuBAcmjiiNaah2B+8UH/+4yD9LJ+R4jFNN+9Nf7B3aSUtZrytdN0C4aca7L5lE6ai5m4PFrOuxIjLV42jovCFnf+M11UvxNWqNKQguJcjYbJ9/byv9eBiev/05wc3IVC0MZQnJ33nz/lvXVGvj9TLh/p8Q35rvHs7p1q4ipqp82uEq7w8fqdSlUakpc09EgQ/2if2jbqphlETclRlMOQJ4NfvRW8eEJOLZAndSBZF0HifOwdORscfCe7c3vn/pv0WMQ/vkbXCi+u3xk1P5K0DBeRa0qy5Id3qz3jNBM3suO6FppIjrI1xUIa/vRl//X3dRRw3UPZq6TE8/WQT7kODp70jk7FD+9VE1toMWtsXWi5fucnL3P9ztgazsVfBiHYjO/elt/8CZfNaGoqq8mThRnv8Q/aFyu9SpYmLEX3EiI9FsnTc9GBw+J8TIUua/G999RUvzPXcTYzSqzPVnJNo2Hrt0c4M8aGeTxxmSeeKb0hkOfi6MnD3LekSplu19RYv+POSHt17MrBfYykODPvv3BCR8GaTgXmWg/73vHp6PFDYjGtNEHogoGr3zHCrhy8ux34h0/J6QWDDiQ5T24b8GMQ63eMsCuHJEqV99aH/K41Gj/kyrYfA1q/Y4RFOcpJykws35/VgfmpUZt+DG79jhEW5SjRl2ibtxbs+DHQ9TtG2Jej2tZa3X4Mev2OERblELydpkdDPb5B5Kr7vela/Rj0+h0jLMpR7rUO+/mecUqrnQauyY91UL9jhF05ipOf2ed38pmfisudPfdjfdTvGGFXDkkUZ2riquzO7bziWbFSsod+rJv6HSPsylEeG2+nnftvUteNCT42Xu0b6Ikf66l+x4hqz6YLBF9ApMci3mvdMsQr4hW3GCr60dv+OxfW73SaPKzWE6zLwZt9ghZTNbGl/eR9+cQWUX1zsms/eth/Z7l+5xGn63eMaEKOJT8yvSmKH92X79oq5pIG3i+97b9T1u88vJfrdxZtd1mpiYbkKA5rUDvTw0EzftTRf6cf6neMaE6O0o8kb8aP9Vq/Y0SjcpTvF/t+rOP6HSOalsO+H+u7fscIB+Sw5kexuTN4/Xfqww057PjRUbRhAPvv1IczctTtx3xKmyIxE/P9WYPVf6c+XJKjPj+OTUUHDst3z0UH/io/6Or+rGXc679TH07eSF0uXC7yXWjcHpobenZ7e01J0VieZ865pi4qFFfMKDaHFjvxQ3dwl5XzcdW9Q7dxLDmWn2Vv57d8MbjH/+mrmOFq/536cFKOOt4v5VnL5ROXXeBq/536cFWOOvyogsP9d+rDYTnc8cPt/jv14bYcLvjhfP+d+nBejmb9uKj/Tv/X7xjRD3I05ccg1u8Y0Sdy2Pdjuf/OYNXvGNE/clj2o7w/a+Dqd4zoKzms+XHh/VnVS1z7ln6Tw4IfF9+f5Xr/nfroQzlq9cON+7McoT/lqMkPZ+7PcoS+laPnfrh0f5Yj9LMcPfTDsfuzHKHP5eiJH+upfseI/pdjdT/WPMVw8v4sRxgIOT7mxz18vnJ+zeezBV/i6tr9WY4wKHKs+OHHj92Tf3KzWEivXMPnS74/694J1+7PcoQBkqP0I+Z7WZOHblej4VL/D7HaK0YKkkLMtPPrr+l8/WY++rzqH1vfDJYc5fnbhVTt2BQ/cW++Z1zMtqmT8cBCCv4tj53gYtDFVMx30i9Oxo/dw1d55I1dCe4yTlafV4e7zPqUKv9vp/g+l//MiPIGtaJIWA8F+Z7x9Mu7889ey63rGr0S3GWauG/FAvx+yUiK7N5PZ3fukKfOeSemuYsQkbpqWE1uVdeNcUeQheJt0uw1Pw4zoHKU4w8imktICrVrXN1wzdJdcUpzVCTZUj9acGkGV46SUpF2utKHXxTXczp1r6CrDLocFyoCDBm42QroHZADXBLIASAHMAfJAZAcwBwkB0ByAHOQHADJAcxBcgAkBzAHyQGQHMAcJAdAcgBzkBwAyQHMQXIAJAcwB8kBkBzAHCQHQHIAc5AcAMkBzEFyACQHMAfJAZAcwBwkB0ByAHOQHADJAcxBcgAkBzAHyQGQHMAcJAdAcgBzkBwAyQHMQXKAS/JfBQ07s3TibqIAAAAASUVORK5CYII=">
+<title>My payments</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eefaf3);--dim:light-dark(#55605a,#9db5a8);--line:light-dark(#dfe7e2,#1d3428);--mist:light-dark(#eafaf2,#0f2419);--red:light-dark(#b3261e,#ff9d94);--green:#00a862}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:680px;margin:auto;padding-inline:16px}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;margin:0;line-height:1.05}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:10px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.main{background:var(--ink);color:var(--bg);font-weight:600;padding:10px 18px}
+.soft{background:var(--mist);padding:10px 16px;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--green);color:#0b0b10;padding-block:18px 24px}
+header :focus-visible{outline-color:#0b0b10}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:20px}
+.mon{display:flex;align-items:center;font-weight:600}
+.mon button{width:44px;display:grid;place-items:center}
+.big{font-size:clamp(46px,14vw,72px);margin-top:22px;font-variant-numeric:tabular-nums}
+header p{margin:6px 0 16px;font-weight:500}
+.bar{height:10px;border-radius:5px;background:#0b0b1033;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#0b0b10;transition:width .3s}
+</style>
+<header><div class="w">
+<div class="top"><h1>My payments</h1><div class="mon">
+<button id="prev" aria-label="Previous month"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 4 7 10l6 6"/></svg></button>
+<span id="month"></span>
+<button id="next" aria-label="Next month"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 4 6 6-6 6"/></svg></button></div></div>
+<div class="big" id="left">€0</div><p id="sum">left to pay</p>
+<div class="bar"><i id="fill"></i></div>
+</div></header>
+<style>
+main{padding-block:8px 110px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.tick{flex:none;width:52px;height:64px;padding:0;display:grid;place-items:center start}
+.tick span{width:30px;height:30px;border:2px solid var(--dim);border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.tick svg{opacity:0}
+.done .tick span{background:var(--green);border-color:var(--green)}.done .tick svg{opacity:1}
+.go{flex:1;display:flex;align-items:center;gap:10px;padding:13px 0;color:inherit;text-decoration:none;min-height:64px;cursor:pointer}
+.go>span:first-child{flex:1}
+.go b{display:block;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.go small{font-size:14px;color:var(--dim)}
+.late small{color:var(--red);font-weight:600}
+.amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.done b,.done .amt{color:var(--dim);text-decoration:line-through}
+.ed{flex:none;width:44px;display:grid;place-items:center end;color:var(--dim)}
+#msg{padding:36px 0;color:var(--dim)}
+#empty{padding:32px 0}#empty h2{font-size:30px}#empty p{color:var(--dim);margin:10px 0 18px}
+#ideas{display:flex;flex-wrap:wrap;gap:8px}
+.foot{padding-top:20px}
+#toast{position:fixed;inset:auto 16px 20px;max-width:648px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:56px}
+#undo{font-weight:600;text-decoration:underline;padding-inline:12px}
+</style>
+<main class="w">
+<div id="msg" role="status">Loading your payments…</div>
+<div id="empty" hidden><h2>Add your first payment</h2><p>Pick one to start, or add your own. They come back unticked every month.</p><div id="ideas"></div></div>
+<ul id="list"></ul>
+<div class="foot"><button id="add" class="main" disabled>Add payment</button></div>
+</main>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Undo</button></div>
+<style>
+dialog{width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:18px;padding:22px 18px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog h2{font-size:26px;margin-bottom:16px}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:14px}
+input,select{display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;border:1.5px solid var(--dim);border-radius:10px;background:var(--bg);font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hint{font-size:14px;color:var(--dim);margin:-6px 0 14px}
+#err{color:var(--red);font-weight:500;margin:0 0 12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}#del{color:var(--red);margin-left:auto;padding-inline:10px;font-weight:500}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate>
+<h2 id="dt">Add payment</h2>
+<label>Name<input id="fname" maxlength="60" autocomplete="off" placeholder="Electricity"></label>
+<div class="two"><label>Amount, € (optional)<input id="famount" inputmode="decimal" autocomplete="off"></label>
+<label>Due day<input id="fday" inputmode="numeric" autocomplete="off" placeholder="15"></label></div>
+<label>Repeats<select id="frep"><option value="1">Every month</option><option value="3">Every 3 months</option><option value="6">Every 6 months</option><option value="12">Every year</option><option value="0">Just once</option></select></label>
+<p class="hint" id="from"></p>
+<label>Opens<select id="fapp"></select></label>
+<label id="linkbox">Link<input id="flink" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://"></label>
+<label id="namebox">Shortcut name<input id="fshort" maxlength="60" autocomplete="off" placeholder="My bank"></label>
+<p class="hint" id="how"></p>
+<p id="err" role="alert" hidden></p>
+<div class="acts"><button class="main">Save</button><button type="button" class="soft" id="cancel">Cancel</button><button type="button" id="del">Delete</button></div>
+</form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Apps without a known link open through an iPhone Shortcut of the same name
+const viaShortcut=n=>'shortcuts://run-shortcut?name='+encodeURIComponent(n);
+const APPS=[["Revolut","revolut://"],["PayPal","paypal://"],...["Swedbank","SEB","Luminor","Ignitis","Telia","Tele2","Bitė"].map(n=>[n,viaShortcut(n)])];
+$('fapp').innerHTML='<option value="">Nothing, just tick it</option>'+APPS.map(([n,u])=>`<option value="${u}">${n}</option>`).join('')+'<option value="app">Another app</option><option value="other">Website or app link</option>';
+$('ideas').innerHTML=['Rent','Mortgage','Electricity','Heating','Water','Internet','Phone','Insurance'].map(n=>`<button class="soft" data-n="${n}">${n}</button>`).join('');
+const nowM=()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()};
+const key=m=>Math.floor(m/12)+'-'+String(m%12+1).padStart(2,'0');
+const mName=m=>new Date(Math.floor(m/12),m%12,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const eur=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0}).format(n);
+const okLink=u=>/^[a-z][a-z0-9+.-]*:\S+$/i.test(u)&&!/^(javascript|data|vbscript|blob|file|about):/i.test(u);
+let items=new Map(),col=null,loaded=false,cur=nowM(),view=cur,editing=null,undoFn=null,tTimer;
+const rows=new Map(),queue=new Map();
+
+const dueIn=(p,m)=>{const d=m-p.start;return p.every?d>=0&&d%p.every===0:d===0};
+const isPaid=p=>!!(p.paid&&p.paid[key(view)]);
+
+function toast(text,fn){$('tt').textContent=text;undoFn=fn||null;$('undo').hidden=!fn;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').hidden=true,fn?12000:6000)}
+// writes to the same payment run one after another
+function write(id,data){
+  data?items.set(id,data):items.delete(id);render();
+  const run=()=>data?col.doc(id).set(data):col.doc(id).delete();
+  const p=(queue.get(id)||Promise.resolve()).then(run).catch(()=>toast("Couldn't save on this phone."));
+  queue.set(id,p);p.then(()=>{if(queue.get(id)===p)queue.delete(id)});
+}
+function setPaid(id,on,k=key(view)){
+  const p=items.get(id);if(!p)return;
+  const paid={...p.paid};if(on)paid[k]=Date.now();else delete paid[k];
+  write(id,{...p,paid});
+}
+function tick(id){
+  const p=items.get(id),k=key(view);if(!p||isPaid(p))return;
+  setPaid(id,true,k);toast(p.name+' ticked off',()=>setPaid(id,false,k));
+}
+function makeRow(id){
+  const li=document.createElement('li');
+  li.innerHTML='<button class="tick" role="checkbox"><span><svg width="18" height="18" fill="none" stroke="#0b0b10" stroke-width="3"><path d="m3 9.5 4 4 8-9"/></svg></span></button><a class="go"><span><b></b><small></small></span><span class="amt"></span></a><button class="ed"><svg width="20" height="20" fill="currentColor"><circle cx="10" cy="4" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="10" cy="16" r="1.8"/></svg></button>';
+  li.querySelector('.tick').onclick=()=>isPaid(items.get(id))?setPaid(id,false):tick(id);
+  li.querySelector('.go').onclick=()=>tick(id); // the link itself still opens
+  li.querySelector('.ed').onclick=()=>openForm(id);
+  rows.set(id,li);return li;
+}
+function render(){
+  $('month').textContent=mName(view);
+  if(!loaded)return;
+  const now=new Date(),dim=new Date(Math.floor(view/12),view%12+1,0).getDate();
+  const list=[...items].filter(([,p])=>dueIn(p,view)).sort((a,b)=>a[1].day-b[1].day||a[1].name.localeCompare(b[1].name));
+  const ids=new Set(list.map(x=>x[0]));
+  for(const [id,li] of rows)if(!ids.has(id)){li.remove();rows.delete(id)}
+  let left=0,done=0;
+  list.forEach(([id,p],i)=>{
+    const li=rows.get(id)||makeRow(id),paid=isPaid(p),day=Math.min(p.day,dim);
+    const late=!paid&&(view<cur||view===cur&&day<now.getDate()),today=!paid&&view===cur&&day===now.getDate();
+    if(paid)done++;else left+=p.amount||0;
+    li.className=(paid?'done':'')+(late?' late':'');
+    li.querySelector('b').textContent=p.name;
+    const dd=day+' '+new Date(Math.floor(view/12),view%12,1).toLocaleDateString('en-GB',{month:'short'});
+    li.querySelector('small').textContent=paid?'Paid '+new Date(p.paid[key(view)]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):late?'Overdue, was due '+dd:today?'Due today':'Due '+dd;
+    li.querySelector('.amt').textContent=p.amount?eur(p.amount):'';
+    const a=li.querySelector('.go');if(p.link&&okLink(p.link)){if(a.getAttribute('href')!==p.link)a.setAttribute('href',p.link)}else a.removeAttribute('href');
+    const t=li.querySelector('.tick');t.setAttribute('aria-checked',paid);t.setAttribute('aria-label',p.name+' paid');
+    li.querySelector('.ed').setAttribute('aria-label','Edit '+p.name);
+    if($('list').children[i]!==li)$('list').insertBefore(li,$('list').children[i]||null);
+  });
+  $('left').textContent=eur(Math.round(left*100)/100);
+  $('sum').textContent=list.length?`left to pay, ${done} of ${list.length} done`:'left to pay';
+  $('fill').style.width=(list.length?done/list.length*100:0)+'%';
+  $('empty').hidden=items.size>0;
+  $('msg').hidden=!items.size||list.length>0;$('msg').textContent='Nothing due this month.';
+}
+const SC=viaShortcut('');
+function showLink(){
+  const v=$('fapp').value,n=v==='app'?$('fshort').value.trim():v.startsWith(SC)?decodeURIComponent(v.slice(SC.length)):'';
+  $('linkbox').hidden=v!=='other';$('namebox').hidden=v!=='app';$('how').hidden=v!=='app'&&!n;
+  $('how').textContent='One-time setup: in the Shortcuts app, tap +, add the "Open App" action, choose the app, and name the shortcut "'+(n||'the same as above')+'".';
+}
+function hint(){const p=editing&&items.get(editing),m=p?p.start:view,r=+$('frep').value;$('from').textContent=r?'Starts '+mName(m)+(p?'.':'. To start in another month, go to that month first.'):'Only in '+mName(m)+'.'}
+function openForm(id,draft){
+  const p=id&&items.get(id);editing=p?id:null;
+  $('dt').textContent=p?'Edit payment':'Add payment';$('del').hidden=!p;$('err').hidden=true;
+  $('fname').value=p?p.name:'';$('famount').value=p&&p.amount?p.amount:'';$('fday').value=p?p.day:'';$('frep').value=p?p.every:1;
+  const known=p&&APPS.some(a=>a[1]===p.link);
+  const sc=p&&!known&&p.link.startsWith(SC);
+  $('fapp').value=p&&p.link?(known?p.link:sc?'app':'other'):'';$('flink').value=p&&p.link&&!known&&!sc?p.link:'';$('fshort').value=sc?decodeURIComponent(p.link.slice(SC.length)):'';
+  if(draft)for(const k in draft)$(k).value=draft[k];
+  showLink();hint();if(!$('dlg').open)$('dlg').showModal();
+}
+const fail=(m,f)=>{$('err').textContent=m;$('err').hidden=false;$(f).focus()};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('fname').value.trim(),raw=$('famount').value.replace(/[\s€]/g,'').replace(',','.'),amount=raw?Number(raw):0,day=Number($('fday').value);
+  let link=$('fapp').value;
+  if(link==='other'){link=$('flink').value.trim();if(link&&!/^[a-z][a-z0-9+.-]*:/i.test(link))link='https://'+link}
+  if(link==='app'){const n=$('fshort').value.trim();if(!n)return fail('Enter the name of the shortcut.','fshort');link=viaShortcut(n)}
+  if(!name)return fail('Give the payment a name.','fname');
+  if(!(amount>=0&&amount<1e9))return fail('Enter the amount as a number, like 45.90.','famount');
+  if(!Number.isInteger(day)||day<1||day>31)return fail('Enter a due day from 1 to 31.','fday');
+  if($('fapp').value==='other'&&!okLink(link))return fail('Enter a link, like https://example.com.','flink');
+  const old=editing&&items.get(editing),id=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  write(id,{name,amount,day,every:+$('frep').value,link,start:old?old.start:view,paid:old?old.paid||{}:{}});
+  $('dlg').close();
+};
+$('del').onclick=()=>{const id=editing,p=items.get(id);$('dlg').close();if(p){write(id,null);toast(p.name+' deleted',()=>write(id,p))}};
+$('cancel').onclick=()=>$('dlg').close();
+$('fapp').onchange=()=>{showLink();if(!$('linkbox').hidden)$('flink').focus();if(!$('namebox').hidden)$('fshort').focus()};
+$('fshort').oninput=showLink;
+$('frep').onchange=hint;
+$('add').onclick=()=>openForm();
+$('ideas').onclick=e=>{const n=e.target.dataset.n;if(n&&loaded){openForm(null,{fname:n});$('fday').focus()}};
+$('undo').onclick=()=>{const f=undoFn;$('toast').hidden=true;undoFn=null;f&&f()};
+$('prev').onclick=()=>{view--;render()};$('next').onclick=()=>{view++;render()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=nowM();if(n!==cur){if(view===cur)view=n;cur=n}render()});
+
+// Saved on this phone only
+const KEY='payments';
+const save=()=>localStorage.setItem(KEY,JSON.stringify([...items]));
+col={doc:()=>({set:async()=>save(),delete:async()=>save()})};
+try{items=new Map(JSON.parse(localStorage.getItem(KEY)||'[]'));loaded=true;$('add').disabled=false;navigator.storage?.persist?.().catch(()=>{})}
+catch(e){$('msg').textContent="Couldn't read the saved payments on this phone."}
+render();
+}
+</script>
+</body></html>
