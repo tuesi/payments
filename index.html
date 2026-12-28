@@ -47,7 +47,7 @@ header p{margin:6px 0 16px;font-weight:500}
 <style>
 main{padding-block:8px 110px}
 ul{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+li{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
 .tick{flex:none;width:52px;height:64px;padding:0;display:grid;place-items:center start}
 .tick span{width:30px;height:30px;border:2px solid var(--dim);border-radius:50%;display:grid;place-items:center;transition:background .2s}
 .tick svg{opacity:0}
@@ -59,6 +59,8 @@ li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .late small{color:var(--red);font-weight:600}
 .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .done b,.done .amt{color:var(--dim);text-decoration:line-through}
+.cp{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px 52px}.cp button{background:var(--mist);padding:8px 14px;font-size:14px;font-weight:500}
+summary{font-weight:500;padding:10px 0;cursor:pointer}details{margin-bottom:12px}
 .ed{flex:none;width:44px;display:grid;place-items:center end;color:var(--dim)}
 #msg{padding:36px 0;color:var(--dim)}
 #empty{padding:32px 0}#empty h2{font-size:30px}#empty p{color:var(--dim);margin:10px 0 18px}
@@ -96,6 +98,11 @@ input,select{display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;
 <label id="linkbox">Link<input id="flink" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://"></label>
 <label id="namebox">Shortcut name<input id="fshort" maxlength="60" autocomplete="off" placeholder="My bank"></label>
 <p class="hint" id="how"></p>
+<details id="more"><summary>Payment details to copy</summary>
+<label>Recipient<input id="fto" maxlength="70" autocomplete="off"></label>
+<label>IBAN<input id="fiban" maxlength="42" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+<label>Reference or purpose<input id="fref" maxlength="140" autocomplete="off"></label>
+<p class="hint">Tapping the payment copies the IBAN, ready to paste in your bank app.</p></details>
 <p id="err" role="alert" hidden></p>
 <div class="acts"><button class="main">Save</button><button type="button" class="soft" id="cancel">Cancel</button><button type="button" id="del">Delete</button></div>
 </form></dialog>
@@ -103,6 +110,9 @@ input,select{display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;
 {
 const $=i=>document.getElementById(i);
 // Apps without a known link open through an iPhone Shortcut of the same name
+const COPY=[['iban','IBAN'],['to','recipient'],['ref','reference']];
+const copy=(t,n)=>navigator.clipboard.writeText(t).then(()=>n&&toast(n+' copied')).catch(()=>toast("Couldn't copy. Use the copy button again."));
+const okIban=v=>{if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v))return false;let m=0;for(const d of (v.slice(4)+v.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55))m=(m*10+ +d)%97;return m===1};
 const viaShortcut=n=>'shortcuts://run-shortcut?name='+encodeURIComponent(n);
 const APPS=[["Revolut","revolut://"],["PayPal","paypal://"],["Swedbank","https://www.swedbank.lt/private/app-link"],...["SEB","Luminor","Ignitis","Telia","Tele2","Bitė"].map(n=>[n,viaShortcut(n)])];
 $('fapp').innerHTML='<option value="">Nothing, just tick it</option>'+APPS.map(([n,u])=>`<option value="${u}">${n}</option>`).join('')+'<option value="app">Another app</option><option value="other">Website or app link</option>';
@@ -133,13 +143,14 @@ function setPaid(id,on,k=key(view)){
 }
 function tick(id){
   const p=items.get(id),k=key(view);if(!p||isPaid(p))return;
-  setPaid(id,true,k);toast(p.name+' ticked off',()=>setPaid(id,false,k));
+  setPaid(id,true,k);toast(p.name+' ticked off'+(p.iban?', IBAN copied':''),()=>setPaid(id,false,k));
 }
 function makeRow(id){
   const li=document.createElement('li');
-  li.innerHTML='<button class="tick" role="checkbox"><span><svg width="18" height="18" fill="none" stroke="#0b0b10" stroke-width="3"><path d="m3 9.5 4 4 8-9"/></svg></span></button><a class="go"><span><b></b><small></small></span><span class="amt"></span></a><button class="ed"><svg width="20" height="20" fill="currentColor"><circle cx="10" cy="4" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="10" cy="16" r="1.8"/></svg></button>';
+  li.innerHTML='<button class="tick" role="checkbox"><span><svg width="18" height="18" fill="none" stroke="#0b0b10" stroke-width="3"><path d="m3 9.5 4 4 8-9"/></svg></span></button><a class="go"><span><b></b><small></small></span><span class="amt"></span></a><button class="ed"><svg width="20" height="20" fill="currentColor"><circle cx="10" cy="4" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="10" cy="16" r="1.8"/></svg></button><div class="cp">'+COPY.map(([k,n])=>`<button data-k="${k}">Copy ${n}</button>`).join('')+'</div>';
+  li.querySelector('.cp').onclick=e=>{const k=e.target.dataset.k;if(k)copy(items.get(id)[k],COPY.find(c=>c[0]===k)[1].replace(/^./,c=>c.toUpperCase()))};
   li.querySelector('.tick').onclick=()=>isPaid(items.get(id))?setPaid(id,false):tick(id);
-  li.querySelector('.go').onclick=()=>tick(id); // the link itself still opens
+  li.querySelector('.go').onclick=()=>{const p=items.get(id);if(p.iban)copy(p.iban);tick(id)}; // the link itself still opens
   li.querySelector('.ed').onclick=()=>openForm(id);
   rows.set(id,li);return li;
 }
@@ -163,6 +174,8 @@ function render(){
     const a=li.querySelector('.go');if(p.link&&okLink(p.link)){if(a.getAttribute('href')!==p.link)a.setAttribute('href',p.link)}else a.removeAttribute('href');
     const t=li.querySelector('.tick');t.setAttribute('aria-checked',paid);t.setAttribute('aria-label',p.name+' paid');
     li.querySelector('.ed').setAttribute('aria-label','Edit '+p.name);
+    for(const [k] of COPY)li.querySelector(`[data-k=${k}]`).hidden=!p[k];
+    li.querySelector('.cp').hidden=!COPY.some(([k])=>p[k]);
     if($('list').children[i]!==li)$('list').insertBefore(li,$('list').children[i]||null);
   });
   $('left').textContent=eur(Math.round(left*100)/100);
@@ -185,6 +198,8 @@ function openForm(id,draft){
   const known=p&&APPS.some(a=>a[1]===p.link);
   const sc=p&&!known&&p.link.startsWith(SC);
   $('fapp').value=p&&p.link?(known?p.link:sc?'app':'other'):'';$('flink').value=p&&p.link&&!known&&!sc?p.link:'';$('fshort').value=sc?decodeURIComponent(p.link.slice(SC.length)):'';
+  for(const [k] of COPY)$('f'+k).value=p&&p[k]||'';
+  $('more').open=!!p&&COPY.some(([k])=>p[k]);
   if(draft)for(const k in draft)$(k).value=draft[k];
   showLink();hint();if(!$('dlg').open)$('dlg').showModal();
 }
@@ -199,8 +214,10 @@ $('form').onsubmit=e=>{
   if(!(amount>=0&&amount<1e9))return fail('Enter the amount as a number, like 45.90.','famount');
   if(!Number.isInteger(day)||day<1||day>31)return fail('Enter a due day from 1 to 31.','fday');
   if($('fapp').value==='other'&&!okLink(link))return fail('Enter a link, like https://example.com.','flink');
+  const iban=$('fiban').value.replace(/\s/g,'').toUpperCase(),to=$('fto').value.trim(),ref=$('fref').value.trim();
+  if(iban&&!okIban(iban)){$('more').open=true;return fail("That IBAN isn't valid. Check it for a typo.",'fiban')}
   const old=editing&&items.get(editing),id=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  write(id,{name,amount,day,every:+$('frep').value,link,start:old?old.start:view,paid:old?old.paid||{}:{}});
+  write(id,{name,amount,iban,to,ref,day,every:+$('frep').value,link,start:old?old.start:view,paid:old?old.paid||{}:{}});
   $('dlg').close();
 };
 $('del').onclick=()=>{const id=editing,p=items.get(id);$('dlg').close();if(p){write(id,null);toast(p.name+' deleted',()=>write(id,p))}};
